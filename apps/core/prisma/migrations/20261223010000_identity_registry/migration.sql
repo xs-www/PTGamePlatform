@@ -1,0 +1,9 @@
+CREATE TABLE "users" ("id" UUID PRIMARY KEY, "username" VARCHAR(32) NOT NULL UNIQUE, "display_name" VARCHAR(80) NOT NULL, "password_hash" TEXT NOT NULL, "role" TEXT NOT NULL DEFAULT 'player' CHECK ("role" IN ('admin','player')), "created_at" TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE "user_identities" ("id" UUID PRIMARY KEY, "user_id" UUID NOT NULL REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE, "issuer" TEXT NOT NULL, "subject" TEXT NOT NULL, UNIQUE("issuer","subject"), UNIQUE("user_id","issuer"));
+CREATE TABLE "auth_sessions" ("id" UUID PRIMARY KEY, "user_id" UUID NOT NULL REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE, "token_hash" TEXT NOT NULL UNIQUE, "expires_at" TIMESTAMPTZ(3) NOT NULL);
+CREATE INDEX "auth_sessions_user_id_idx" ON "auth_sessions"("user_id");
+CREATE TABLE "games" ("id" VARCHAR(48) PRIMARY KEY, "title" VARCHAR(120) NOT NULL, "description" TEXT NOT NULL DEFAULT '', "tags" TEXT[] NOT NULL, "created_at" TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, "updated_at" TIMESTAMPTZ(3) NOT NULL);
+CREATE TABLE "releases" ("id" UUID PRIMARY KEY, "game_id" VARCHAR(48) NOT NULL REFERENCES "games"("id") ON DELETE RESTRICT ON UPDATE CASCADE, "version" VARCHAR(128) NOT NULL, "manifest" JSONB NOT NULL, "storage_key" UUID NOT NULL UNIQUE, "bytes" BIGINT NOT NULL CHECK ("bytes" >= 0), "active" BOOLEAN NOT NULL DEFAULT false, "created_at" TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, UNIQUE("game_id","version"));
+CREATE INDEX "releases_game_id_active_idx" ON "releases"("game_id","active");
+CREATE UNIQUE INDEX "releases_one_active_per_game" ON "releases"("game_id") WHERE "active";
+CREATE TABLE "favorites" ("user_id" UUID NOT NULL REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE, "game_id" VARCHAR(48) NOT NULL REFERENCES "games"("id") ON DELETE CASCADE ON UPDATE CASCADE, "created_at" TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY("user_id","game_id"));

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "signal-puzzle",
+  "version": "1.0.0",
+  "title": "信号灯谜题",
+  "description": "翻转灯阵，使所有信号灯亮起。用于 M0 发行包测试的原创小样例。",
+  "engine": "html5",
+  "mode": "singleplayer",
+  "cover": "metadata/cover.png",
+  "tags": ["解谜", "示例"],
+  "client": {
+    "entry": "client/index.html",
+    "devices": ["desktop", "mobile"],
+    "orientation": "any",
+    "launchModes": ["embedded", "immersive"]
+  }
+}

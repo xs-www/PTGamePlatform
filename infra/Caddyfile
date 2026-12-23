@@ -1,0 +1,22 @@
+:28600 {
+    handle /api/v1/runtime/* {
+        respond 404
+    }
+    handle /api/* {
+        reverse_proxy core:3001
+    }
+    handle {
+        root * /srv
+        try_files {path} /index.html
+        file_server
+    }
+}
+
+:28601 {
+    handle /api/v1/runtime/* {
+        reverse_proxy core:3001
+    }
+    handle {
+        respond 404
+    }
+}

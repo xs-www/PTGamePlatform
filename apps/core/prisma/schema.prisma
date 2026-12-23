@@ -1,0 +1,88 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// M0 infrastructure marker only. M1 introduces identity and registry models.
+model SystemMetadata {
+  key       String   @id @db.VarChar(100)
+  value     String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@map("system_metadata")
+}
+
+model User {
+  id String @id @default(uuid()) @db.Uuid
+  username String @unique @db.VarChar(32)
+  displayName String @map("display_name") @db.VarChar(80)
+  passwordHash String @map("password_hash")
+  role String @default("player")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  sessions AuthSession[]
+  identities UserIdentity[]
+  favorites Favorite[]
+  @@map("users")
+}
+
+model UserIdentity {
+  id String @id @default(uuid()) @db.Uuid
+  userId String @map("user_id") @db.Uuid
+  issuer String
+  subject String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([issuer, subject])
+  @@unique([userId, issuer])
+  @@map("user_identities")
+}
+
+model AuthSession {
+  id String @id @default(uuid()) @db.Uuid
+  userId String @map("user_id") @db.Uuid
+  tokenHash String @unique @map("token_hash")
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(3)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
+  @@map("auth_sessions")
+}
+
+model Game {
+  id String @id @db.VarChar(48)
+  title String @db.VarChar(120)
+  description String @default("")
+  tags String[]
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+  releases Release[]
+  favorites Favorite[]
+  @@map("games")
+}
+
+model Release {
+  id String @id @default(uuid()) @db.Uuid
+  gameId String @map("game_id") @db.VarChar(48)
+  version String @db.VarChar(128)
+  manifest Json
+  storageKey String @unique @map("storage_key") @db.Uuid
+  bytes BigInt
+  active Boolean @default(false)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  game Game @relation(fields: [gameId], references: [id], onDelete: Restrict)
+  @@unique([gameId, version])
+  @@index([gameId, active])
+  @@map("releases")
+}
+
+model Favorite {
+  userId String @map("user_id") @db.Uuid
+  gameId String @map("game_id") @db.VarChar(48)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  @@id([userId, gameId])
+  @@map("favorites")
+}

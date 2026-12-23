@@ -1,0 +1,77 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://gameplatform.local/schemas/manifest-v1.json",
+  "title": "GamePlatform Release Manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "version", "title", "engine", "mode", "cover", "client"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "sdkVersion": { "$ref": "#/definitions/version" },
+    "id": { "$ref": "#/definitions/id" },
+    "version": { "$ref": "#/definitions/version" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "description": { "type": "string", "maxLength": 4000 },
+    "engine": { "enum": ["html5", "cocos", "godot"] },
+    "mode": { "enum": ["singleplayer", "relay", "dedicated"] },
+    "cover": { "$ref": "#/definitions/path" },
+    "screenshots": { "type": "array", "maxItems": 20, "uniqueItems": true, "items": { "$ref": "#/definitions/path" } },
+    "tags": { "type": "array", "maxItems": 30, "uniqueItems": true, "items": { "type": "string", "minLength": 1, "maxLength": 40 } },
+    "client": {
+      "type": "object", "additionalProperties": false, "required": ["entry", "devices", "launchModes"],
+      "properties": {
+        "entry": { "allOf": [{ "$ref": "#/definitions/path" }, { "pattern": "^client/.+\\.html$" }] },
+        "devices": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["desktop", "mobile"] } },
+        "orientation": { "enum": ["any", "portrait", "landscape"] },
+        "launchModes": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["embedded", "immersive"] } }
+      }
+    },
+    "capabilities": { "type": "array", "uniqueItems": true, "items": { "enum": ["backup", "achievements", "rooms", "realtime"] } },
+    "assets": { "type": "array", "maxItems": 100, "uniqueItems": true, "items": { "type": "object", "additionalProperties": false, "required": ["id", "version"], "properties": { "id": { "$ref": "#/definitions/id" }, "version": { "$ref": "#/definitions/version" } } } },
+    "backup": { "type": "object", "additionalProperties": false, "required": ["sources"], "properties": { "sources": { "type": "array", "minItems": 1, "maxItems": 32, "items": { "$ref": "#/definitions/backupSource" } } } },
+    "achievements": { "type": "array", "maxItems": 500, "items": { "type": "object", "additionalProperties": false, "required": ["id", "title"], "properties": { "id": { "$ref": "#/definitions/id" }, "title": { "type": "string", "minLength": 1, "maxLength": 120 } } } },
+    "room": { "type": "object", "additionalProperties": false, "properties": { "maxPlayers": { "type": "integer", "minimum": 2, "maximum": 256 }, "reconnectSeconds": { "type": "integer", "minimum": 0, "maximum": 600 }, "provider": { "enum": ["platform", "game"] } } },
+    "server": { "$ref": "#/definitions/server" }
+  },
+  "allOf": [
+    { "if": { "properties": { "mode": { "const": "dedicated" } }, "required": ["mode"] }, "then": { "required": ["server"] }, "else": { "not": { "required": ["server"] } } },
+    { "if": { "properties": { "mode": { "const": "singleplayer" } }, "required": ["mode"] }, "then": { "not": { "required": ["room"] }, "properties": { "capabilities": { "items": { "enum": ["backup", "achievements"] } } } } },
+    { "if": { "properties": { "mode": { "const": "relay" } }, "required": ["mode"] }, "then": { "properties": { "room": { "properties": { "provider": { "const": "platform" } } } } } },
+    { "if": { "required": ["capabilities"], "properties": { "capabilities": { "minItems": 1 } } }, "then": { "required": ["sdkVersion"] } },
+    { "if": { "required": ["backup"] }, "then": { "required": ["capabilities"], "properties": { "capabilities": { "contains": { "const": "backup" } } } } },
+    { "if": { "required": ["capabilities"], "properties": { "capabilities": { "contains": { "const": "backup" } } } }, "then": { "required": ["backup"] } },
+    { "if": { "required": ["achievements"] }, "then": { "required": ["capabilities"], "properties": { "capabilities": { "contains": { "const": "achievements" } } } } },
+    { "if": { "required": ["capabilities"], "properties": { "capabilities": { "contains": { "const": "achievements" } } } }, "then": { "required": ["achievements"] } }
+  ],
+  "definitions": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{2,47}$" },
+    "version": { "type": "string", "maxLength": 128, "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(?:\\.(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$" },
+    "path": { "type": "string", "minLength": 1, "maxLength": 512, "pattern": "^[^/\\\\:][^\\\\:]*$" },
+    "backupSource": {
+      "type": "object", "additionalProperties": false, "required": ["id", "kind"],
+      "properties": { "id": { "$ref": "#/definitions/id" }, "kind": { "enum": ["browser", "volume", "database"] }, "storage": { "enum": ["opfs", "indexeddb", "localstorage", "custom"] }, "path": { "$ref": "#/definitions/path" }, "adapter": { "const": "game" }, "volumeId": { "$ref": "#/definitions/id" }, "hook": { "$ref": "#/definitions/id" } },
+      "oneOf": [
+        { "properties": { "kind": { "const": "browser" } }, "required": ["storage", "path", "adapter"], "not": { "anyOf": [{ "required": ["volumeId"] }, { "required": ["hook"] }] } },
+        { "properties": { "kind": { "const": "volume" } }, "required": ["volumeId", "path", "hook"], "not": { "anyOf": [{ "required": ["storage"] }, { "required": ["adapter"] }] } },
+        { "properties": { "kind": { "const": "database" } }, "required": ["hook"], "not": { "anyOf": [{ "required": ["path"] }, { "required": ["volumeId"] }, { "required": ["storage"] }, { "required": ["adapter"] }] } }
+      ]
+    },
+    "server": {
+      "type": "object", "additionalProperties": false, "required": ["source", "port", "healthPath", "protocolVersion"],
+      "properties": {
+        "source": { "oneOf": [
+          { "type": "object", "additionalProperties": false, "required": ["type", "context", "dockerfile"], "properties": { "type": { "const": "build" }, "context": { "$ref": "#/definitions/path" }, "dockerfile": { "$ref": "#/definitions/path" } } },
+          { "type": "object", "additionalProperties": false, "required": ["type", "path"], "properties": { "type": { "const": "image-archive" }, "path": { "$ref": "#/definitions/path" } } },
+          { "type": "object", "additionalProperties": false, "required": ["type", "image"], "properties": { "type": { "const": "registry" }, "image": { "type": "string", "pattern": "^[a-z0-9][a-z0-9./:_-]+@sha256:[a-f0-9]{64}$" } } }
+        ] },
+        "port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "healthPath": { "type": "string", "pattern": "^/[a-zA-Z0-9/_-]*$", "maxLength": 100 },
+        "protocolVersion": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "volumes": { "type": "array", "maxItems": 16, "items": { "type": "object", "additionalProperties": false, "required": ["id", "mountPath"], "properties": { "id": { "$ref": "#/definitions/id" }, "mountPath": { "type": "string", "pattern": "^/app/[a-zA-Z0-9_/-]+$" } } } },
+        "database": { "type": "object", "additionalProperties": false, "required": ["type"], "properties": { "type": { "enum": ["none", "postgres"] }, "optional": { "type": "boolean" } } },
+        "resources": { "type": "object", "additionalProperties": false, "properties": { "cpu": { "type": "number", "exclusiveMinimum": 0, "maximum": 64 }, "memoryMiB": { "type": "integer", "minimum": 64, "maximum": 131072 } } },
+        "migration": { "type": "object", "additionalProperties": false, "required": ["strategy"], "properties": { "strategy": { "enum": ["manual-or-hook", "none"] } } }
+      }
+    }
+  }
+}

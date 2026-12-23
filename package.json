@@ -1,0 +1,25 @@
+{
+  "name": "gameplatform",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.7.0",
+  "engines": { "node": ">=22.13 <23", "pnpm": ">=11.7 <12" },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @gameplatform/core --filter @gameplatform/web dev",
+    "build": "pnpm --filter @gameplatform/core db:generate && pnpm -r --if-present build",
+    "lint": "eslint .",
+    "typecheck": "pnpm --filter @gameplatform/core db:generate && pnpm -r --if-present typecheck",
+    "test": "pnpm test:offline && pnpm --filter @gameplatform/contracts test:schema && pnpm --filter @gameplatform/core test",
+    "test:offline": "node --test packages/contracts/test/*.test.mjs",
+    "db:generate": "pnpm --filter @gameplatform/core db:generate",
+    "db:migrate": "pnpm --filter @gameplatform/core db:migrate",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "eslint": "^9.39.1",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.46.4",
+    "globals": "^16.5.0"
+  }
+}
