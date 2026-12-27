@@ -131,6 +131,7 @@ export default {
 
   extraSources: [
     "README.md",
+    "AGENTS.md",
     "docs/M3_STATUS.md",
     "docs/M4_STATUS.md",
     "docs/M5_STATUS.md",
@@ -170,7 +171,8 @@ export default {
   mode: "compact",
 
   groupedRoles: {
-    "README.md": "根 README：项目入口、M1–M4 快速开始与设计文档索引。",
+    "README.md": "根 README：项目入口、M1–M5 快速开始与设计文档索引。",
+    "AGENTS.md": "macOS 部署 agent 手册：环境、密钥配置、Mac 原生构建、验收与排错边界。",
     "docs/M3_STATUS.md": "M3 交付内容、配置、验证证据与待验证边界。",
     "docs/M4_STATUS.md": "M4 房间/转发/断线/版本锁定交付、配置、验证证据与未完成边界。",
     "docs/M5_STATUS.md": "M5 dedicated 受控容器、独立 DB/卷、维护回退、验证证据与边界。",

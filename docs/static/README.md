@@ -100,8 +100,9 @@
 | 文件 | 职责 | 文档 |
 | --- | --- | --- |
 | `.env.example` | M1–M5 环境变量样例与默认值（不含真实密钥）。 | 本页 |
+| `AGENTS.md` | macOS 部署 agent 手册：环境、密钥配置、Mac 原生构建、验收与排错边界。 | 本页 |
 | `Dockerfile` | Core/迁移/Web/部署控制器多阶段镜像构建；构建依赖层与源码层分离。 | 本页 |
-| `README.md` | 根 README：项目入口、M1–M4 快速开始与设计文档索引。 | 本页 |
+| `README.md` | 根 README：项目入口、M1–M5 快速开始与设计文档索引。 | 本页 |
 | `apps/core/test/m1.test.ts` | Core 离线单测：ZIP 安全、密码、存储完整性、时长合并及 M4 房间参数/邀请码。 | 本页 |
 | `apps/core/test/m2.test.ts` | Core 离线单测：ZIP 安全、密码、存储完整性、时长合并及 M4 房间参数/邀请码。 | 本页 |
 | `apps/core/test/m3.test.ts` | Core 离线单测：ZIP 安全、密码、存储完整性、时长合并及 M4 房间参数/邀请码。 | 本页 |
@@ -126,8 +127,8 @@
 
 ## 生成信息
 
-- 生成时间：2026-12-26T14:24:33.770Z
-- 生成 commit：`1dd0b14`
+- 生成时间：2026-12-27T01:36:58.420Z
+- 生成 commit：`290156f`
 - 模式：`compact`；规则版本：`3.0`；生成器：`1.0.0`
 - 项目配置：`tools/static_docs.config.mjs`
 - 更新方式：在源码前 120 行维护 `@static-doc` 注释，或添加 `docs/static_headers/<源码路径>.md` sidecar，然后运行 `node tools/gen_static_docs.mjs`。

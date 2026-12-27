@@ -29,6 +29,8 @@ docker compose up -d --build
 
 静态代码文档位于 `docs/static/`（由 `node tools/gen_static_docs.mjs` 生成，`--check` 校验）。
 
+macOS 上的部署 agent 请从 [AGENTS.md](AGENTS.md) 开始；该手册给出从仓库克隆、本机原生构建、配置、验收和排错的完整路径。
+
 ## 单端口与局域网访问
 
 Docker 网关固定发布 `0.0.0.0:28600` 一个端口：门户用 `http://localhost:28600`，各游戏用独立子域但共用同一端口，例如 `http://signal-puzzle.localhost:28600`。游戏使用不同子域而不是不同端口，子域是浏览器隔离存档、登录态和游戏代码的边界。

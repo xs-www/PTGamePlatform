@@ -3,17 +3,17 @@
   "generator_sha256": "00002e72f58fd317bb65561249c653150aa5e7891e85db4d8320ce204bfb5b59",
   "rule_version": "3.0",
   "mode": "compact",
-  "generated_at": "2026-12-26T14:24:33.770Z",
-  "commit": "1dd0b14",
+  "generated_at": "2026-12-27T01:36:58.420Z",
+  "commit": "290156f",
   "project_root": ".",
   "doc_root": "docs/static",
   "header_root": "docs/static_headers",
   "config": "tools/static_docs.config.mjs",
-  "config_sha256": "df38b2d60a649f05d7dc90efd899f7a44a04cbd546d79e97901a2898c633fb78",
+  "config_sha256": "b1bc31a5c4447aaea0f9ed1ca474db21b77ec1be69977dbb57121d28420e0ac0",
   "counts": {
-    "sources": 87,
+    "sources": 88,
     "documented": 60,
-    "grouped": 27,
+    "grouped": 28,
     "modules": 10,
     "pages": 71,
     "copied_pages": 0
@@ -28,6 +28,13 @@
       "module": null
     },
     {
+      "source": "AGENTS.md",
+      "sha256": "b0950bff0463ee7c7d90feeafb51281648e437da17163fc13eb0b74a2072f169",
+      "doc": "docs/static/README.md",
+      "status": "grouped",
+      "module": null
+    },
+    {
       "source": "Dockerfile",
       "sha256": "b2f1b9f101c331cb677acd25359830979fde2554b85eb1d0ae92da6a52a983ec",
       "doc": "docs/static/README.md",
@@ -36,7 +43,7 @@
     },
     {
       "source": "README.md",
-      "sha256": "20b796d69c434bb64bcf2e1c4c466aa8dee6aeaf84caed722aae911970d6af39",
+      "sha256": "ac9ded079bccc70472c39d5aa3aac6a1e35c3502f7b6cd174a499bc164de2276",
       "doc": "docs/static/README.md",
       "status": "grouped",
       "module": null
@@ -624,7 +631,7 @@
     },
     {
       "source": "tools/static_docs.config.mjs",
-      "sha256": "df38b2d60a649f05d7dc90efd899f7a44a04cbd546d79e97901a2898c633fb78",
+      "sha256": "b1bc31a5c4447aaea0f9ed1ca474db21b77ec1be69977dbb57121d28420e0ac0",
       "doc": "docs/static/tools/static_docs.config.mjs.md",
       "status": "documented",
       "module": "tools"
