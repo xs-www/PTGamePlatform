@@ -5,11 +5,11 @@
   "packageManager": "pnpm@11.7.0",
   "engines": { "node": ">=22.13 <23", "pnpm": ">=11.7 <12" },
   "scripts": {
-    "dev": "pnpm --parallel --filter @gameplatform/core --filter @gameplatform/web dev",
+    "dev": "pnpm --filter @gameplatform/sdk build && pnpm --filter @gameplatform/cocos-adapter build && pnpm --parallel --filter @gameplatform/core --filter @gameplatform/web dev",
     "build": "pnpm --filter @gameplatform/core db:generate && pnpm -r --if-present build",
     "lint": "eslint .",
     "typecheck": "pnpm --filter @gameplatform/core db:generate && pnpm -r --if-present typecheck",
-    "test": "pnpm test:offline && pnpm --filter @gameplatform/contracts test:schema && pnpm --filter @gameplatform/core test",
+    "test": "pnpm test:offline && pnpm --filter @gameplatform/contracts test:schema && pnpm --filter @gameplatform/core test && pnpm --filter @gameplatform/sdk test && pnpm --filter @gameplatform/cocos-adapter test && pnpm --filter @gameplatform/deploy-controller test",
     "test:offline": "node --test packages/contracts/test/*.test.mjs",
     "db:generate": "pnpm --filter @gameplatform/core db:generate",
     "db:migrate": "pnpm --filter @gameplatform/core db:migrate",

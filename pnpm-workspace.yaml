@@ -13,3 +13,7 @@ allowBuilds:
   '@prisma/engines': true
   prisma: true
   esbuild: true
+  # Dockerode's optional SSH/native helpers are not used; the controller uses the local Docker socket.
+  cpu-features: false
+  protobufjs: false
+  ssh2: false

@@ -41,6 +41,36 @@ services:
       postgres:
         condition: service_healthy
     restart: 'no'
+  deploy-controller:
+    build:
+      context: .
+      target: deploy-controller
+      args: *build-args
+    container_name: gameplatform-deploy-controller
+    environment:
+      DEPLOY_CONTROL_PORT: 3101
+      DEPLOY_EDGE_PORT: 3100
+      DEPLOY_CONTROLLER_TOKEN: ${DEPLOY_CONTROLLER_TOKEN:-dev-only-change-me-controller-token}
+      DEPLOY_EDGE_TOKEN: ${DEPLOY_EDGE_TOKEN:-dev-only-change-me-edge-token}
+      SELF_CONTAINER: gameplatform-deploy-controller
+      CONTROLLER_STATE_DIR: /data
+      GAME_DOMAIN_SUFFIX: ${GAME_DOMAIN_SUFFIX:-localhost}
+      DEPLOY_HEALTH_TIMEOUT_SECONDS: ${DEPLOY_HEALTH_TIMEOUT_SECONDS:-30}
+      DEPLOY_MAX_BUILD_BYTES: ${DEPLOY_MAX_BUILD_BYTES:-157286400}
+      DATABASE_IMAGE: postgres:17-alpine
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - controller-data:/data
+    ports:
+      # Loopback only: local M5 smoke tests and operator diagnostics; never publish this port to the LAN.
+      - '127.0.0.1:3101:3101'
+    healthcheck:
+      test: ['CMD', 'node', '-e', 'fetch("http://127.0.0.1:3101/health/live").then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+    restart: unless-stopped
   core:
     build:
       context: .
@@ -51,7 +81,26 @@ services:
       REDIS_URL: redis://redis:6379
       CORE_PORT: 3001
       GAME_DATA_ROOT: /app/game-data
-      GAME_PORT: ${GAME_PORT:-28601}
+      NAS_ID: ${NAS_ID:-}
+      STORAGE_POLL_MS: ${STORAGE_POLL_MS:-5000}
+      NAS_TIMEOUT_MS: ${NAS_TIMEOUT_MS:-15000}
+      HOT_RESERVE_BYTES: ${HOT_RESERVE_BYTES:-0}
+      PIN_QUOTA_BYTES: ${PIN_QUOTA_BYTES:-1073741824}
+      PLAY_HEARTBEAT_SECONDS: ${PLAY_HEARTBEAT_SECONDS:-30}
+      SDK_SESSION_TTL_SECONDS: ${SDK_SESSION_TTL_SECONDS:-900}
+      LAUNCH_TICKET_TTL_SECONDS: ${LAUNCH_TICKET_TTL_SECONDS:-60}
+      BACKUP_UPLOAD_TTL_SECONDS: ${BACKUP_UPLOAD_TTL_SECONDS:-300}
+      BACKUP_MAX_BYTES: ${BACKUP_MAX_BYTES:-104857600}
+      ROOM_INVITE_TTL_SECONDS: ${ROOM_INVITE_TTL_SECONDS:-86400}
+      ROOM_JOIN_ATTEMPTS_PER_MINUTE: ${ROOM_JOIN_ATTEMPTS_PER_MINUTE:-10}
+      WS_TICKET_TTL_SECONDS: ${WS_TICKET_TTL_SECONDS:-30}
+      WS_AUTH_TIMEOUT_SECONDS: ${WS_AUTH_TIMEOUT_SECONDS:-5}
+      WS_HEARTBEAT_SECONDS: ${WS_HEARTBEAT_SECONDS:-30}
+      DEPLOY_CONTROLLER_URL: http://deploy-controller:3101
+      DEPLOY_CONTROLLER_TOKEN: ${DEPLOY_CONTROLLER_TOKEN:-dev-only-change-me-controller-token}
+      DEPLOY_BUILD_TIMEOUT_SECONDS: ${DEPLOY_BUILD_TIMEOUT_SECONDS:-900}
+      DEPLOY_TIMEOUT_SECONDS: ${DEPLOY_TIMEOUT_SECONDS:-300}
+      GAME_PORT: 28600
       GAME_DOMAIN_SUFFIX: ${GAME_DOMAIN_SUFFIX:-localhost}
       GAME_SCHEME: ${GAME_SCHEME:-http}
       PORTAL_ORIGINS: ${PORTAL_ORIGINS:-http://localhost:28600,http://127.0.0.1:28600,http://localhost:5173,http://127.0.0.1:5173}
@@ -64,6 +113,8 @@ services:
       migrate:
         condition: service_completed_successfully
       redis:
+        condition: service_healthy
+      deploy-controller:
         condition: service_healthy
     healthcheck:
       test: ['CMD', 'node', '-e', 'fetch("http://127.0.0.1:3001/api/v1/health/ready").then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))']
@@ -80,10 +131,14 @@ services:
     depends_on:
       core:
         condition: service_started
+      deploy-controller:
+        condition: service_healthy
+    environment:
+      DEPLOY_EDGE_TOKEN: ${DEPLOY_EDGE_TOKEN:-dev-only-change-me-edge-token}
     ports:
-      - '127.0.0.1:${GATEWAY_PORT:-28600}:28600'
-      - '127.0.0.1:${GAME_PORT:-28601}:28601'
+      - '0.0.0.0:28600:28600'
     restart: unless-stopped
 volumes:
   postgres-data:
   game-data:
+  controller-data:

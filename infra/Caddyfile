@@ -1,22 +1,22 @@
+# One fixed gateway port for the portal and every game origin.
+# The portal host is http://<portal>:28600; game origins are
+# http://<game-id>.<GAME_DOMAIN_SUFFIX>:28600. Runtime host checks remain in Core,
+# so only the matching game subdomain can read that release's files.
 :28600 {
-    handle /api/v1/runtime/* {
-        respond 404
-    }
-    handle /api/* {
-        reverse_proxy core:3001
-    }
-    handle {
-        root * /srv
-        try_files {path} /index.html
-        file_server
-    }
-}
-
-:28601 {
-    handle /api/v1/runtime/* {
-        reverse_proxy core:3001
-    }
-    handle {
-        respond 404
-    }
+	handle_path /game-api/* {
+		reverse_proxy deploy-controller:3100 {
+			header_up X-GP-Edge-Token "{$DEPLOY_EDGE_TOKEN}"
+			header_up X-GP-Original-Host "{http.request.host}"
+			flush_interval -1
+		}
+	}
+	handle /api/* {
+		# The same reverse proxy also upgrades /api/v1/ws to the Core WebSocket gateway.
+		reverse_proxy core:3001
+	}
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
 }

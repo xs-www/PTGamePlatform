@@ -1,0 +1,11 @@
+# Optional NAS bind mount; run with -f compose.yaml -f compose.nas.yaml.
+services:
+  core:
+    environment:
+      NAS_ROOT: /app/nas
+    volumes:
+      - type: bind
+        source: ${NAS_HOST_ROOT:?Set NAS_HOST_ROOT to the mounted share}
+        target: /app/nas
+        bind:
+          create_host_path: false
