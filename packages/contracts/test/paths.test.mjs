@@ -7,6 +7,10 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../../../examples/signal-puzzle/', import.meta.url));
 const manifest = JSON.parse(readFileSync(join(root, 'manifest.json'), 'utf8'));
+const relayRoot = fileURLToPath(new URL('../../../examples/signal-duel/', import.meta.url));
+const relay = JSON.parse(readFileSync(join(relayRoot, 'manifest.json'), 'utf8'));
+const stationRoot = fileURLToPath(new URL('../../../examples/signal-station/', import.meta.url));
+const station = JSON.parse(readFileSync(join(stationRoot, 'manifest.json'), 'utf8'));
 const file = (path, bytes = 1) => ({ path, bytes, type: 'file' });
 const dir = (path) => ({ path, bytes: 0, type: 'directory' });
 
@@ -44,9 +48,28 @@ function walk(folder) {
     return info.isDirectory() ? [entry,...walk(path)] : [entry];
   });
 }
+function listFiles(base, folder = base) {
+  return readdirSync(folder, { withFileTypes: true }).flatMap(entry => {
+    const path = join(folder, entry.name);
+    return entry.isDirectory() ? listFiles(base, path) : [relative(base, path).split(sep).join('/')];
+  });
+}
 test('actual example files satisfy semantic and quota checks', () => {
   const {files} = inspectEntries(walk(root));
   assert(checkManifestSemantics(manifest,files));
+});
+test('relay example requires rooms, realtime and the platform provider', () => {
+  const files = new Set(['manifest.json', relay.client.entry, relay.cover]);
+  assert(checkManifestSemantics(relay, files));
+  assert.throws(() => checkManifestSemantics({...relay,capabilities:['rooms']},files), /RELAY_CAPABILITIES_REQUIRED/);
+  assert.throws(() => checkManifestSemantics({...relay,capabilities:['realtime']},files), /RELAY_CAPABILITIES_REQUIRED/);
+  assert.throws(() => checkManifestSemantics({...relay,room:{...relay.room,provider:'game'}},files), /RELAY_PROVIDER_UNSUPPORTED/);
+});
+test('dedicated example carries server build context and semantic checks', () => {
+  const files = new Set(listFiles(stationRoot));
+  assert(files.has('server/Dockerfile'));
+  assert(checkManifestSemantics(station, files));
+  assert.throws(() => checkManifestSemantics({ ...station, mode: 'relay', capabilities: ['rooms', 'realtime'], room: { provider: 'platform' } }, files), /UNEXPECTED_SERVER_FILES/);
 });
 test('missing entry, unsafe cover, Godot gating, extra server', () => {
   const {files} = inspectEntries(walk(root));

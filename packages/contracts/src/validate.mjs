@@ -1,3 +1,7 @@
+// @static-doc
+// 作用：AJV Manifest Schema 校验与 preflightRelease 组合入口（Schema + 条目 + 文件语义）。
+// @end-static-doc
+
 import { readFileSync } from 'node:fs';
 import Ajv from 'ajv';
 import { checkManifestSemantics, inspectEntries } from './index.mjs';

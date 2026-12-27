@@ -1,3 +1,11 @@
+// @static-doc
+// 作用：发行包纯预检：安全相对路径、ZIP 条目基线、Manifest 语义与资源声明校验。
+//
+// ## 契约与约束
+// - 路径只接受 NFC、无控制字符的 POSIX 相对路径；重复、大小写/前缀冲突拒绝。
+// - backup/volume/server 等声明只做语义校验；真正解压与字节计数由 Core ZIP 读取器执行。
+// @end-static-doc
+
 // Pure preflight checks; actual ZIP extraction and observed-byte streaming enforcement are M1 work.
 const forbiddenSegment = /^(?:con|prn|aux|nul|com[1-9¹²³]|lpt[1-9¹²³])(?:\..*)?$/iu;
 export const DEFAULT_LIMITS = Object.freeze({ maxEntries: 100_000, maxBytes: 100 * 1024 * 1024, maxFileBytes: 100 * 1024 * 1024 });
@@ -75,6 +83,11 @@ export function checkManifestSemantics(manifest, files, { allowGodot = false } =
     if (source.kind === 'database' && manifest.server?.database?.type !== 'postgres') throw new Error('UNDECLARED_DATABASE');
   }
   const server = manifest.server?.source;
+  if (manifest.mode === 'relay') {
+    const capabilities = new Set(manifest.capabilities ?? []);
+    if (!capabilities.has('rooms') || !capabilities.has('realtime')) throw new Error('RELAY_CAPABILITIES_REQUIRED');
+    if (manifest.room?.provider && manifest.room.provider !== 'platform') throw new Error('RELAY_PROVIDER_UNSUPPORTED');
+  }
   if (server?.type === 'build') {
     safeRelativePath(server.context);
     if (server.context !== 'server' && !server.context.startsWith('server/')) throw new Error('INVALID_BUILD_CONTEXT');
