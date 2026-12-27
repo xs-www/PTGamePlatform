@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- @static-doc
+作用：M4 relay 示例入口页：联机大厅、邀请码与共享井字棋盘。
+## 契约与约束
+- 只在平台播放壳中运行；通过 SDK 握手、房间与实时转发，不内联票据或令牌。
+@end-static-doc -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>信号对决</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">M4 · 双人联机示例</p>
+        <h1>信号对决</h1>
+        <p class="lead">创建房间，把邀请码发给朋友；轮流点亮九个信号格，先连成一线者胜。</p>
+      </div>
+      <span id="sdk-status" class="note">正在连接平台…</span>
+    </header>
+
+    <section id="lobby" class="panel">
+      <h2>进入房间</h2>
+      <div class="lobby-actions">
+        <button id="create-room" class="primary" disabled>创建双人房间</button>
+        <form id="join-form" class="join-form">
+          <label for="invite-code">或输入邀请码</label>
+          <div>
+            <input id="invite-code" autocomplete="off" spellcheck="false" placeholder="ABCD-EFGH-JKLM" maxlength="20">
+            <button id="join-room" class="secondary" type="button" disabled>加入</button>
+          </div>
+        </form>
+      </div>
+      <p id="lobby-message" class="note" role="status"></p>
+    </section>
+
+    <section id="room" class="panel" hidden>
+      <div class="room-head">
+        <div>
+          <p class="eyebrow">当前房间 · <span id="release"></span></p>
+          <h2 id="room-title">等待另一位玩家…</h2>
+        </div>
+        <button id="leave-room" class="secondary">离开房间</button>
+      </div>
+      <div class="invite">
+        <span class="note">邀请码</span>
+        <code id="join-code">—</code>
+        <button id="copy-code" class="secondary">复制</button>
+      </div>
+      <ul id="members" class="members" aria-live="polite"></ul>
+      <p id="connection" class="note" role="status"></p>
+      <p id="turn" class="turn" aria-live="polite"></p>
+      <div id="board" class="board" aria-label="井字棋棋盘"></div>
+      <div class="board-actions">
+        <button id="reset-board" class="secondary">重新开局</button>
+        <span class="note">房主执 X，另一位玩家执 O；房主是棋盘状态的唯一同步方。</span>
+      </div>
+      <p id="game-message" class="note" role="status"></p>
+    </section>
+  </main>
+  <script src="game.js" defer></script>
+</body>
+</html>

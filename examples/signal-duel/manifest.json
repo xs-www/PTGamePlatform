@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "sdkVersion": "1.0.0",
+  "id": "signal-duel",
+  "version": "1.0.0",
+  "title": "信号对决",
+  "description": "M4 轻量联机示例：创建房间、分享邀请码，用平台消息转发同步双人井字棋。",
+  "engine": "html5",
+  "mode": "relay",
+  "cover": "metadata/cover.png",
+  "tags": ["联机", "示例"],
+  "client": {
+    "entry": "client/index.html",
+    "devices": ["desktop", "mobile"],
+    "orientation": "any",
+    "launchModes": ["embedded", "immersive"]
+  },
+  "capabilities": ["rooms", "realtime"],
+  "room": {
+    "maxPlayers": 2,
+    "reconnectSeconds": 20,
+    "maxMessageBytes": 16384,
+    "messagesPerSecond": 20
+  }
+}

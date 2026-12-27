@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "sdkVersion": "1.0.0",
+  "id": "signal-station",
+  "version": "1.0.0",
+  "title": "信号站",
+  "description": "M5 独立游戏服务示例：常驻 Node 服务、独立 PostgreSQL 与持久卷；发送信号共同累积并跨版本保留。",
+  "engine": "html5",
+  "mode": "dedicated",
+  "cover": "metadata/cover.png",
+  "tags": ["独立服务", "示例"],
+  "client": {
+    "entry": "client/index.html",
+    "devices": ["desktop", "mobile"],
+    "orientation": "any",
+    "launchModes": ["embedded", "immersive"]
+  },
+  "capabilities": ["achievements"],
+  "achievements": [
+    { "id": "first-signal", "title": "首次发送信号" }
+  ],
+  "server": {
+    "source": { "type": "build", "context": "server", "dockerfile": "server/Dockerfile" },
+    "port": 8080,
+    "healthPath": "/healthz",
+    "protocolVersion": "1",
+    "volumes": [
+      { "id": "state", "mountPath": "/app/data" }
+    ],
+    "database": { "type": "postgres", "optional": false },
+    "resources": { "cpu": 1, "memoryMiB": 256 },
+    "migration": { "strategy": "manual-or-hook" }
+  }
+}

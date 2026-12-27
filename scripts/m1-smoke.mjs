@@ -1,3 +1,7 @@
+// @static-doc
+// 作用：M1 真实 PostgreSQL HTTP 冒烟：随机 schema、迁移、账号、发布、收藏、运行时隔离与登出撤销。
+// @end-static-doc
+
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';

@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "sdkVersion": "1.0.0",
   "id": "signal-puzzle",
   "version": "1.0.0",
   "title": "信号灯谜题",
@@ -13,5 +14,21 @@
     "devices": ["desktop", "mobile"],
     "orientation": "any",
     "launchModes": ["embedded", "immersive"]
-  }
+  },
+  "capabilities": ["backup", "achievements"],
+  "backup": {
+    "sources": [
+      {
+        "id": "progress",
+        "kind": "browser",
+        "storage": "localstorage",
+        "path": "signal-puzzle-save",
+        "adapter": "game"
+      }
+    ]
+  },
+  "achievements": [
+    { "id": "first-light", "title": "初次点亮" },
+    { "id": "perfect-nine", "title": "九灯全明" }
+  ]
 }

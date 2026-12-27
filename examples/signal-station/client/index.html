@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- @static-doc
+作用：M5 dedicated 示例入口页：通过同源 /game-api 读取常驻服务、独立数据库计数与持久卷启动次数。
+## 契约与约束
+- 只在平台播放壳中经 SDK 握手；所有服务端请求携带客户端 release 头，由平台边缘与常驻服务检查版本一致。
+@end-static-doc -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>信号站</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">M5 · 独立游戏服务示例</p>
+        <h1>信号站</h1>
+        <p class="lead">这里的数字不是浏览器存档：它由常驻服务写入独立 PostgreSQL，经过平台 <code>/game-api</code> 转发而来。重启或升级容器，数据仍会保留。</p>
+      </div>
+      <span id="sdk-status" class="note">正在连接平台…</span>
+    </header>
+
+    <section class="panel">
+      <div class="stats">
+        <div class="stat">
+          <span class="note">累计信号</span>
+          <strong id="count">—</strong>
+        </div>
+        <div class="stat">
+          <span class="note">持久卷启动次数</span>
+          <strong id="boots">—</strong>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="increment" class="primary" disabled>发送一次信号 +1</button>
+        <button id="refresh" class="secondary" disabled>刷新服务状态</button>
+      </div>
+      <p id="message" class="note" role="status" aria-live="polite"></p>
+      <dl class="meta">
+        <div><dt>服务发行</dt><dd id="release">—</dd></div>
+        <div><dt>服务协议</dt><dd id="protocol">—</dd></div>
+        <div><dt>数据来源</dt><dd id="storage">—</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel">
+      <h2>平台成就</h2>
+      <p id="achievement" class="note">正在读取成就…</p>
+    </section>
+  </main>
+  <script src="game.js" defer></script>
+</body>
+</html>

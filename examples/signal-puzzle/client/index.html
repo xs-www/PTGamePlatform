@@ -1,11 +1,32 @@
 <!doctype html>
+<!-- @static-doc
+作用：M3 HTML5 示例入口页：灯阵、状态、平台存档按钮与成就列表。
+## 契约与约束
+- 只在平台播放 shell 中通过 SDK 连接；不内联任何启动票据或令牌。
+@end-static-doc -->
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>信号灯谜题</title><link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main><h1>信号灯谜题</h1><p>点击任意格，翻转它及相邻格。点亮所有信号灯。</p><div id="board" aria-label="灯阵"></div><p id="status" aria-live="polite"></p><button id="reset">重新开始</button></main>
+  <main>
+    <h1>信号灯谜题</h1>
+    <p>点击任意格，翻转它及相邻格。点亮所有信号灯。</p>
+    <div id="board" aria-label="灯阵"></div>
+    <p id="status" aria-live="polite"></p>
+    <div class="actions"><button id="reset">重新开始</button></div>
+    <section class="platform-panel">
+      <h2>平台存档</h2>
+      <p id="sdk-status" class="note">正在连接平台…</p>
+      <div class="actions">
+        <button id="backup" disabled>保存到平台</button>
+        <button id="restore" disabled>恢复最新备份</button>
+      </div>
+      <p id="platform-message" class="note" aria-live="polite"></p>
+      <ul id="achievements" aria-label="成就"></ul>
+    </section>
+  </main>
   <script src="game.js" defer></script>
 </body>
 </html>
