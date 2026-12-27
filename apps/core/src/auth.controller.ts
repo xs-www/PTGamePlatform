@@ -1,3 +1,7 @@
+// @static-doc
+// 作用：账号 HTTP 入口：me/register/login/logout/profile/password 路由转发到 AuthService。
+// @end-static-doc
+
 import { Body, Controller, Get, Inject, Post, Req, Res } from '@nestjs/common';
 import { IncomingMessage, ServerResponse } from 'node:http';
 import { AuthService } from './auth.service';

@@ -1,3 +1,11 @@
+// @static-doc
+// 作用：无第三方依赖的经典 ZIP 严格读写：校验中央目录/本地头/CRC/大小/路径并重建可移植 ZIP。
+//
+// ## 契约与约束
+// - 拒绝 ZIP64、加密、分卷、符号链接、重复/大小写冲突、越界展开与声明大小欺骗。
+// - writeZip 只从不可变文件字节重建，输出 POSIX 路径；不作为上传 ZIP 的字节副本。
+// @end-static-doc
+
 import { crc32, inflateRawSync } from 'node:zlib';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
@@ -8,6 +16,19 @@ const requireFromHere = createRequire(__filename);
 const contracts = requireFromHere(resolve(__dirname,'../../../packages/contracts/src/index.mjs')) as { inspectEntries(entries: Inventory[], limits: {maxEntries:number;maxBytes:number;maxFileBytes:number}):unknown; safeRelativePath(value: string):string };
 export const MAX_ZIP = 100 * 1024 * 1024;
 export const safePath = contracts.safeRelativePath;
+// Rebuild a portable ZIP from immutable file bytes without retaining a second archive copy.
+export function writeZip(files:{path:string;data:Buffer}[]){
+  const local:Buffer[]=[],central:Buffer[]=[];let offset=0;
+  for(const f of files){
+    safePath(f.path);const name=Buffer.from(f.path),crc=crc32(f.data);
+    const l=Buffer.alloc(30),c=Buffer.alloc(46);
+    l.writeUInt32LE(0x04034b50);l.writeUInt16LE(20,4);l.writeUInt16LE(0x800,6);l.writeUInt32LE(crc,14);l.writeUInt32LE(f.data.length,18);l.writeUInt32LE(f.data.length,22);l.writeUInt16LE(name.length,26);
+    c.writeUInt32LE(0x02014b50);c.writeUInt16LE(20,4);c.writeUInt16LE(20,6);c.writeUInt16LE(0x800,8);c.writeUInt32LE(crc,16);c.writeUInt32LE(f.data.length,20);c.writeUInt32LE(f.data.length,24);c.writeUInt16LE(name.length,28);c.writeUInt32LE(offset,42);
+    local.push(l,name,f.data);central.push(c,name);offset+=l.length+name.length+f.data.length;
+  }
+  const directory=Buffer.concat(central),end=Buffer.alloc(22);end.writeUInt32LE(0x06054b50);end.writeUInt16LE(files.length,8);end.writeUInt16LE(files.length,10);end.writeUInt32LE(directory.length,12);end.writeUInt32LE(offset,16);
+  return Buffer.concat([...local,directory,end]);
+}
 const fail = (message: string): never => { throw new Error(message); };
 
 // Strict, bounded classic ZIP reader. ZIP64, encryption, split archives, symlinks and exotic methods are not supported.

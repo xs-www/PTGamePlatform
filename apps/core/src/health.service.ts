@@ -1,3 +1,7 @@
+// @static-doc
+// 作用：PostgreSQL 与 Redis 就绪探测，向 ready 路由返回依赖状态。
+// @end-static-doc
+
 import { Injectable, OnModuleDestroy } from '@nestjs/common';
 import { PrismaClient } from '@prisma/client';
 import { createClient } from 'redis';

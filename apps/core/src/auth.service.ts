@@ -1,3 +1,11 @@
+// @static-doc
+// 作用：本地账号服务：scrypt 密码、HttpOnly 会话 cookie、Origin 校验、登录限流与受保护请求身份解析。
+//
+// ## 契约与约束
+// - 密码用带随机盐的 scrypt 存储；会话 token 只存摘要，改密会撤销该用户全部旧会话。
+// - 写操作先校验 Origin 是否属于 PORTAL_ORIGINS；require() 是 M1/M2/M3 的门户鉴权边界。
+// @end-static-doc
+
 import { BadRequestException, ConflictException, ForbiddenException, HttpException, Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 import { IncomingMessage, ServerResponse } from 'node:http';

@@ -1,3 +1,15 @@
+// @static-doc
+// 作用：GamePlatform PostgreSQL 数据契约（M1 身份/发行、M2 不可变存储、M3 会话/时长/成就/备份、M4 房间/中转、M5 独立服务部署）。
+//
+// ## 契约与约束
+// - LaunchTicket 只存票据摘要；SdkSession 只存令牌摘要并绑定 PlaySession。
+// - PlaytimeDaily 以 (user,game,day) 为主键；UserAchievement 主键为 (user,game,achievement)。
+// - Backup 按 ownerUserId+gameId 过滤，只有 state=ready 且有 blobHash 的备份可读取原字节。
+// - Room 绑定 gameId+releaseId；RoomMember 的记录在离开后保留，leftAt 表示历史成员关系。
+// - RoomInvite/RealtimeTicket 只存摘要；票据过期、已用、房间关闭或发行失效均不可再用。
+// - Deployment 每个发行至多一条；状态 active 时通过局部唯一索引保证每游戏只有一个活跃服务。
+// @end-static-doc
+
 generator client {
   provider = "prisma-client-js"
 }
@@ -26,6 +38,15 @@ model User {
   sessions AuthSession[]
   identities UserIdentity[]
   favorites Favorite[]
+  pins VersionPin[]
+  playSessions PlaySession[]
+  intervals PlaytimeInterval[]
+  dailyPlaytime PlaytimeDaily[]
+  achievements UserAchievement[]
+  backups Backup[]
+  backupOperations BackupOperation[]
+  ownedRooms Room[] @relation("RoomOwner")
+  roomMemberships RoomMember[]
   @@map("users")
 }
 
@@ -57,8 +78,18 @@ model Game {
   tags String[]
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+  maintenance Boolean @default(false)
+  maintenanceReason String? @map("maintenance_reason")
   releases Release[]
   favorites Favorite[]
+  playSessions PlaySession[]
+  intervals PlaytimeInterval[]
+  dailyPlaytime PlaytimeDaily[]
+  achievements AchievementDefinition[]
+  userAchievements UserAchievement[]
+  backups Backup[]
+  rooms Room[]
+  deployments Deployment[]
   @@map("games")
 }
 
@@ -72,9 +103,40 @@ model Release {
   active Boolean @default(false)
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   game Game @relation(fields: [gameId], references: [id], onDelete: Restrict)
+  dependencies AssetDependency[]
+  pins VersionPin[]
+  playSessions PlaySession[]
+  userAchievements UserAchievement[]
+  backups Backup[]
+  rooms Room[]
+  deployments Deployment[]
   @@unique([gameId, version])
   @@index([gameId, active])
   @@map("releases")
+}
+
+model Deployment {
+  id String @id @default(uuid()) @db.Uuid
+  gameId String @map("game_id") @db.VarChar(48)
+  releaseId String @unique @map("release_id") @db.Uuid
+  status String @default("building")
+  imageTag String? @map("image_tag")
+  imageDigest String? @map("image_digest")
+  containerName String? @map("container_name")
+  containerId String? @map("container_id")
+  upstreamHost String? @map("upstream_host")
+  upstreamPort Int? @map("upstream_port")
+  protocolVersion String? @map("protocol_version")
+  healthAt DateTime? @map("health_at") @db.Timestamptz(3)
+  lastError String? @map("last_error")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+  activatedAt DateTime? @map("activated_at") @db.Timestamptz(3)
+  stoppedAt DateTime? @map("stopped_at") @db.Timestamptz(3)
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  release Release @relation(fields: [releaseId], references: [id], onDelete: Restrict)
+  @@index([gameId, status])
+  @@map("deployments")
 }
 
 model Favorite {
@@ -85,4 +147,280 @@ model Favorite {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   @@id([userId, gameId])
   @@map("favorites")
+}
+
+model Blob {
+  hash String @id @db.VarChar(64)
+  bytes BigInt
+  files StorageFile[]
+  backups Backup[]
+  @@map("blobs")
+}
+
+model StorageBundle {
+  id String @id @db.Uuid
+  kind String
+  manifest Json
+  archiveState String @default("queued") @map("archive_state")
+  restorePending Boolean @default(false) @map("restore_pending")
+  attempts Int @default(0)
+  nextAttempt DateTime @default(now()) @map("next_attempt")
+  lastError String? @map("last_error")
+  leaseUntil DateTime? @map("lease_until")
+  files StorageFile[]
+  asset AssetVersion?
+  dependencies AssetDependency[]
+  @@index([nextAttempt])
+  @@map("storage_bundles")
+}
+
+model StorageFile {
+  bundleId String @map("bundle_id") @db.Uuid
+  path String @db.VarChar(512)
+  hash String @db.VarChar(64)
+  bundle StorageBundle @relation(fields:[bundleId], references:[id], onDelete: Cascade)
+  blob Blob @relation(fields:[hash], references:[hash], onDelete: Restrict)
+  @@id([bundleId,path])
+  @@index([hash])
+  @@map("storage_files")
+}
+
+model AssetVersion {
+  id String @db.VarChar(48)
+  version String @db.VarChar(128)
+  title String @db.VarChar(120)
+  category String @db.VarChar(80)
+  tags String[]
+  preview String?
+  bundleId String @unique @map("bundle_id") @db.Uuid
+  bundle StorageBundle @relation(fields:[bundleId], references:[id], onDelete: Restrict)
+  @@id([id,version])
+  @@map("asset_versions")
+}
+
+model AssetDependency {
+  releaseId String @map("release_id") @db.Uuid
+  bundleId String @map("bundle_id") @db.Uuid
+  release Release @relation(fields:[releaseId], references:[id], onDelete: Restrict)
+  bundle StorageBundle @relation(fields:[bundleId], references:[id], onDelete: Restrict)
+  @@id([releaseId,bundleId])
+  @@map("asset_dependencies")
+}
+
+model VersionPin {
+  userId String @map("user_id") @db.Uuid
+  gameId String @map("game_id") @db.VarChar(48)
+  releaseId String @map("release_id") @db.Uuid
+  user User @relation(fields:[userId], references:[id], onDelete: Cascade)
+  release Release @relation(fields:[releaseId], references:[id], onDelete: Restrict)
+  @@id([userId,gameId])
+  @@index([releaseId])
+  @@map("version_pins")
+}
+
+model PlaySession {
+  id String @id @default(uuid()) @db.Uuid
+  userId String @map("user_id") @db.Uuid
+  gameId String @map("game_id") @db.VarChar(48)
+  releaseId String @map("release_id") @db.Uuid
+  startedAt DateTime @default(now()) @map("started_at") @db.Timestamptz(3)
+  lastHeartbeat DateTime @default(now()) @map("last_heartbeat") @db.Timestamptz(3)
+  endedAt DateTime? @map("ended_at") @db.Timestamptz(3)
+  foreground Boolean @default(true)
+  creditedSeconds Int @default(0) @map("credited_seconds")
+  state String @default("active")
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  release Release @relation(fields: [releaseId], references: [id], onDelete: Restrict)
+  launchTickets LaunchTicket[]
+  sdkSessions SdkSession[]
+  intervals PlaytimeInterval[]
+  @@index([userId, gameId, startedAt])
+  @@index([lastHeartbeat])
+  @@map("play_sessions")
+}
+
+model LaunchTicket {
+  id String @id @default(uuid()) @db.Uuid
+  ticketHash String @unique @map("ticket_hash") @db.VarChar(64)
+  playSessionId String @map("play_session_id") @db.Uuid
+  purposeOrigin String @map("purpose_origin")
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(3)
+  consumedAt DateTime? @map("consumed_at") @db.Timestamptz(3)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  playSession PlaySession @relation(fields: [playSessionId], references: [id], onDelete: Cascade)
+  @@index([playSessionId])
+  @@map("launch_tickets")
+}
+
+model SdkSession {
+  id String @id @default(uuid()) @db.Uuid
+  tokenHash String @unique @map("token_hash") @db.VarChar(64)
+  playSessionId String @map("play_session_id") @db.Uuid
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(3)
+  revokedAt DateTime? @map("revoked_at") @db.Timestamptz(3)
+  lastUsedAt DateTime @default(now()) @map("last_used_at") @db.Timestamptz(3)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  playSession PlaySession @relation(fields: [playSessionId], references: [id], onDelete: Cascade)
+  realtimeTickets RealtimeTicket[]
+  @@index([playSessionId])
+  @@map("sdk_sessions")
+}
+
+model PlaytimeInterval {
+  id String @id @default(uuid()) @db.Uuid
+  sessionId String @map("session_id") @db.Uuid
+  userId String @map("user_id") @db.Uuid
+  gameId String @map("game_id") @db.VarChar(48)
+  windowStart DateTime @map("window_start") @db.Timestamptz(3)
+  windowEnd DateTime @map("window_end") @db.Timestamptz(3)
+  playSession PlaySession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  @@unique([sessionId, windowStart])
+  @@index([userId, gameId, windowStart, windowEnd])
+  @@map("playtime_intervals")
+}
+
+model PlaytimeDaily {
+  userId String @map("user_id") @db.Uuid
+  gameId String @map("game_id") @db.VarChar(48)
+  day DateTime @db.Date
+  seconds Int @default(0)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  @@id([userId, gameId, day])
+  @@index([userId, day])
+  @@map("playtime_daily")
+}
+
+model AchievementDefinition {
+  gameId String @map("game_id") @db.VarChar(48)
+  stableId String @map("stable_id") @db.VarChar(48)
+  title String @db.VarChar(120)
+  introducedRelease String @map("introduced_release") @db.VarChar(128)
+  status String @default("active")
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  unlocks UserAchievement[]
+  @@id([gameId, stableId])
+  @@map("achievement_definitions")
+}
+
+model UserAchievement {
+  userId String @map("user_id") @db.Uuid
+  gameId String @map("game_id") @db.VarChar(48)
+  achievementId String @map("achievement_id") @db.VarChar(48)
+  releaseId String @map("release_id") @db.Uuid
+  unlockedAt DateTime @default(now()) @map("unlocked_at") @db.Timestamptz(3)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  achievement AchievementDefinition @relation(fields: [gameId, achievementId], references: [gameId, stableId], onDelete: Restrict)
+  release Release @relation(fields: [releaseId], references: [id], onDelete: Restrict)
+  @@id([userId, gameId, achievementId])
+  @@index([releaseId])
+  @@map("user_achievements")
+}
+
+model Backup {
+  id String @id @default(uuid()) @db.Uuid
+  gameId String @map("game_id") @db.VarChar(48)
+  releaseId String @map("release_id") @db.Uuid
+  ownerKind String @default("player") @map("owner_kind")
+  ownerUserId String? @map("owner_user_id") @db.Uuid
+  sourceId String @map("source_id") @db.VarChar(48)
+  blobHash String? @map("blob_hash") @db.VarChar(64)
+  bytes BigInt @default(0)
+  state String @default("pending")
+  pinned Boolean @default(false)
+  notes String?
+  uploadTokenHash String? @unique @map("upload_token_hash") @db.VarChar(64)
+  uploadExpiresAt DateTime? @map("upload_expires_at") @db.Timestamptz(3)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  readyAt DateTime? @map("ready_at") @db.Timestamptz(3)
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  release Release @relation(fields: [releaseId], references: [id], onDelete: Restrict)
+  owner User? @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
+  blob Blob? @relation(fields: [blobHash], references: [hash], onDelete: Restrict)
+  operations BackupOperation[]
+  @@index([ownerUserId, gameId, createdAt])
+  @@map("backups")
+}
+
+model BackupOperation {
+  id String @id @default(uuid()) @db.Uuid
+  backupId String @map("backup_id") @db.Uuid
+  type String
+  requesterId String @map("requester_id") @db.Uuid
+  result String @default("ok")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  backup Backup @relation(fields: [backupId], references: [id], onDelete: Cascade)
+  requester User @relation(fields: [requesterId], references: [id], onDelete: Cascade)
+  @@index([backupId, createdAt])
+  @@map("backup_operations")
+}
+
+model Room {
+  id String @id @default(uuid()) @db.Uuid
+  gameId String @map("game_id") @db.VarChar(48)
+  releaseId String @map("release_id") @db.Uuid
+  ownerId String @map("owner_id") @db.Uuid
+  state String @default("open")
+  maxPlayers Int @default(4) @map("max_players")
+  reconnectSeconds Int @default(30) @map("reconnect_seconds")
+  maxMessageBytes Int @default(16384) @map("max_message_bytes")
+  messagesPerSecond Int @default(20) @map("messages_per_second")
+  stage String? @db.VarChar(120)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  closedAt DateTime? @map("closed_at") @db.Timestamptz(3)
+  closedReason String? @map("closed_reason")
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  release Release @relation(fields: [releaseId], references: [id], onDelete: Restrict)
+  owner User @relation("RoomOwner", fields: [ownerId], references: [id], onDelete: Restrict)
+  invites RoomInvite[]
+  members RoomMember[]
+  realtimeTickets RealtimeTicket[]
+  @@index([gameId, state])
+  @@index([releaseId])
+  @@map("rooms")
+}
+
+model RoomInvite {
+  id String @id @default(uuid()) @db.Uuid
+  roomId String @map("room_id") @db.Uuid
+  codeHash String @unique @map("code_hash") @db.VarChar(64)
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(3)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  room Room @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  @@index([roomId])
+  @@map("room_invites")
+}
+
+model RoomMember {
+  roomId String @map("room_id") @db.Uuid
+  userId String @map("user_id") @db.Uuid
+  role String @default("member")
+  joinedAt DateTime @default(now()) @map("joined_at") @db.Timestamptz(3)
+  leftAt DateTime? @map("left_at") @db.Timestamptz(3)
+  lastSeenAt DateTime @default(now()) @map("last_seen_at") @db.Timestamptz(3)
+  reconnectUntil DateTime? @map("reconnect_until") @db.Timestamptz(3)
+  room Room @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@id([roomId, userId])
+  @@index([userId, leftAt])
+  @@map("room_members")
+}
+
+model RealtimeTicket {
+  id String @id @default(uuid()) @db.Uuid
+  ticketHash String @unique @map("ticket_hash") @db.VarChar(64)
+  roomId String @map("room_id") @db.Uuid
+  sdkSessionId String @map("sdk_session_id") @db.Uuid
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(3)
+  consumedAt DateTime? @map("consumed_at") @db.Timestamptz(3)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  room Room @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  sdkSession SdkSession @relation(fields: [sdkSessionId], references: [id], onDelete: Cascade)
+  @@index([roomId])
+  @@index([sdkSessionId])
+  @@map("realtime_tickets")
 }
