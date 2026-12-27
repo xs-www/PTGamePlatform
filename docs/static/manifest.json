@@ -1,0 +1,633 @@
+{
+  "generator_version": "1.0.0",
+  "generator_sha256": "00002e72f58fd317bb65561249c653150aa5e7891e85db4d8320ce204bfb5b59",
+  "rule_version": "3.0",
+  "mode": "compact",
+  "generated_at": "2026-12-26T14:24:33.770Z",
+  "commit": "1dd0b14",
+  "project_root": ".",
+  "doc_root": "docs/static",
+  "header_root": "docs/static_headers",
+  "config": "tools/static_docs.config.mjs",
+  "config_sha256": "df38b2d60a649f05d7dc90efd899f7a44a04cbd546d79e97901a2898c633fb78",
+  "counts": {
+    "sources": 87,
+    "documented": 60,
+    "grouped": 27,
+    "modules": 10,
+    "pages": 71,
+    "copied_pages": 0
+  },
+  "copied_pages": [],
+  "files": [
+    {
+      "source": ".env.example",
+      "sha256": "5fa1313c176fb662f214228408371e8b9674339ce28fa186695978b20a208021",
+      "doc": "docs/static/README.md",
+      "status": "grouped",
+      "module": null
+    },
+    {
+      "source": "Dockerfile",
+      "sha256": "b2f1b9f101c331cb677acd25359830979fde2554b85eb1d0ae92da6a52a983ec",
+      "doc": "docs/static/README.md",
+      "status": "grouped",
+      "module": null
+    },
+    {
+      "source": "README.md",
+      "sha256": "20b796d69c434bb64bcf2e1c4c466aa8dee6aeaf84caed722aae911970d6af39",
+      "doc": "docs/static/README.md",
+      "status": "grouped",
+      "module": null
+    },
+    {
+      "source": "apps/core/prisma/migrations/20261226000000_sdk_activity/migration.sql",
+      "sha256": "c36c9fdec922ad5c63f5c89070d156003046ca1f44d40ebd2442c0d5686ac545",
+      "doc": "docs/static/apps/core/prisma/migrations/20261226000000_sdk_activity/migration.sql.md",
+      "status": "documented",
+      "module": "apps/core/prisma"
+    },
+    {
+      "source": "apps/core/prisma/migrations/20261227000000_relay_rooms/migration.sql",
+      "sha256": "cdc4decd39f6b372122dce7e4b6442fc6ae9a1ff10b40d002bed79eaebd5b3c6",
+      "doc": "docs/static/apps/core/prisma/migrations/20261227000000_relay_rooms/migration.sql.md",
+      "status": "documented",
+      "module": "apps/core/prisma"
+    },
+    {
+      "source": "apps/core/prisma/migrations/20261227010000_dedicated_services/migration.sql",
+      "sha256": "9f90f96efe6956127c2a94808d7656ce9b40a93d86f28b761e7b882a56164f7c",
+      "doc": "docs/static/apps/core/prisma/migrations/20261227010000_dedicated_services/migration.sql.md",
+      "status": "documented",
+      "module": "apps/core/prisma"
+    },
+    {
+      "source": "apps/core/prisma/schema.prisma",
+      "sha256": "90d91d1fd37a848ad05e4d2cca0bb7f3845c9314e518e590518887e6198d14a1",
+      "doc": "docs/static/apps/core/prisma/schema.prisma.md",
+      "status": "documented",
+      "module": "apps/core/prisma"
+    },
+    {
+      "source": "apps/core/src/activity.service.ts",
+      "sha256": "706cd93241d007f5d68e994c753e460e03283801f561df4807d09eab8bfbcb51",
+      "doc": "docs/static/apps/core/src/activity.service.ts.md",
+      "status": "documented",
+      "module": "apps/core/src"
+    },
+    {
+      "source": "apps/core/src/api-error.ts",
+      "sha256": "277598442857d47f8f1929da43868a28017839d58f8214f86a7ff5077bde2dd6",
+      "doc": "docs/static/apps/core/src/api-error.ts.md",
+      "status": "documented",
+      "module": "apps/core/src"
+    },
+    {
+      "source": "apps/core/src/api-exception.filter.ts",
+      "sha256": "378ebdd088e6b575687b20eef7ddd509ebcacc53a23512c113ec50bf522bb105",
+      "doc": "docs/static/apps/core/src/api-exception.filter.ts.md",
+      "status": "documented",
+      "module": "apps/core/src"
+    },
+    {
+      "source": "apps/core/src/app.module.ts",
+      "sha256": "3eec705273c3435ccf075b02da9569167b7c5083df0e34046f44d91a2520ef46",
+      "doc": "docs/static/apps/core/src/app.module.ts.md",
+      "status": "documented",
+      "module": "apps/core/src"
+    },
+    {
+      "source": "apps/core/src/asset.service.ts",
+      "sha256": "3ee986aee79a4f91f2f76fc1ebb9ea405599a52b2953fcd65a6d8a98e1ea4574",
+      "doc": "docs/static/apps/core/src/asset.service.ts.md",
+      "status": "documented",
+      "module": "apps/core/src"
+    },
+    {
+      "source": "apps/core/src/auth.controller.ts",
+      "sha256": "90599a62728273be8041908bd1adc1729609821ec97fc2d5f6a29aa306043ef7",
+      "doc": "docs/static/apps/core/src/auth.controller.ts.md",
+      "status": "documented",
+      "module": "apps/core/src"
+    },
+    {
+      "source": "apps/core/src/auth.service.ts",
+      "sha256": "000e4e4beb0bf6e22af5f7fe58eefaffeb202fed2785034eed57aeb04705c48f",
+      "doc": "docs/static/apps/core/src/auth.service.ts.md",
+      "status": "documented",
+      "module": "apps/core/src"
+    },
+    {
+      "source": "apps/core/src/backup.controller.ts",
+      "sha256": "85524b21ada048ce4fa2e99f32866c88c327f6e04745c03e1402d1b3bb9d7629",
+      "doc": "docs/static/apps/core/src/backup.controller.ts.md",
+      "status": "documented",
+      "module": "apps/core/src"
+    },
+    {
+      "source": "apps/core/src/backup.service.ts",
+      "sha256": "ae04838c576ff8dc7f078946aa3690426332cf537d64431f54cee827f035d84a",
+      "doc": "docs/static/apps/core/src/backup.service.ts.md",
+      "status": "documented",
+      "module": "apps/core/src"
+    },
+    {
+      "source": "apps/core/src/db.service.ts",
+      "sha256": "727719e178e59d958e0a042c036104f10ad7ead05447a0f86445f926b463ff36",
+      "doc": "docs/static/apps/core/src/db.service.ts.md",
+      "status": "documented",
+      "module": "apps/core/src"
+    },
+    {
+      "source": "apps/core/src/deployment.service.ts",
+      "sha256": "4f957d4085103bf167383a2b0898653f07b97743f0545696c54082fff167a31b",
+      "doc": "docs/static/apps/core/src/deployment.service.ts.md",
+      "status": "documented",
+      "module": "apps/core/src"
+    },
+    {
+      "source": "apps/core/src/game.controller.ts",
+      "sha256": "cd20c3c4b06412d08f4a3218e5fc1d8b0e00b7dc4c389039fd37b37f6cd4dd5d",
+      "doc": "docs/static/apps/core/src/game.controller.ts.md",
+      "status": "documented",
+      "module": "apps/core/src"
+    },
+    {
+      "source": "apps/core/src/game.service.ts",
+      "sha256": "5e7e7cccbc4b643775bf1e445b2a6ac877ebe7ba493cdf8e1836a8734577f311",
+      "doc": "docs/static/apps/core/src/game.service.ts.md",
+      "status": "documented",
+      "module": "apps/core/src"
+    },
+    {
+      "source": "apps/core/src/health.controller.ts",
+      "sha256": "7f4d07fffd3b0b2bb7a3fb60d2020e3618d3a48cfa95e8c1c64b84efd9c778b8",
+      "doc": "docs/static/apps/core/src/health.controller.ts.md",
+      "status": "documented",
+      "module": "apps/core/src"
+    },
+    {
+      "source": "apps/core/src/health.service.ts",
+      "sha256": "a003bdaa747bddcc2a5a4754ab401a6d19d3f13f05271639fddd25b688f8006b",
+      "doc": "docs/static/apps/core/src/health.service.ts.md",
+      "status": "documented",
+      "module": "apps/core/src"
+    },
+    {
+      "source": "apps/core/src/main.ts",
+      "sha256": "f8780db04ff360ebe701c0667978c9dbef511294288af5cfafa02ee240030441",
+      "doc": "docs/static/apps/core/src/main.ts.md",
+      "status": "documented",
+      "module": "apps/core/src"
+    },
+    {
+      "source": "apps/core/src/manifest.ts",
+      "sha256": "d436e95aa22362d2e93e554cdd2e5ebb0b8199dfe470d5084ba11bcab75f3dfb",
+      "doc": "docs/static/apps/core/src/manifest.ts.md",
+      "status": "documented",
+      "module": "apps/core/src"
+    },
+    {
+      "source": "apps/core/src/playtime.ts",
+      "sha256": "9df3dc8e833623566f68ea3a70e83de9e4b0a784226dce9ba52cda675d926e32",
+      "doc": "docs/static/apps/core/src/playtime.ts.md",
+      "status": "documented",
+      "module": "apps/core/src"
+    },
+    {
+      "source": "apps/core/src/realtime.service.ts",
+      "sha256": "943c5736cf0095a96a580becdd25d1d6be3200f2a46ed3dc24679cf12eff1aa8",
+      "doc": "docs/static/apps/core/src/realtime.service.ts.md",
+      "status": "documented",
+      "module": "apps/core/src"
+    },
+    {
+      "source": "apps/core/src/room.controller.ts",
+      "sha256": "54eb46cb0136463545c58bc11e1a3f26c93f71482986a24a1a4fbc6ddac9be79",
+      "doc": "docs/static/apps/core/src/room.controller.ts.md",
+      "status": "documented",
+      "module": "apps/core/src"
+    },
+    {
+      "source": "apps/core/src/rooms.service.ts",
+      "sha256": "4d2f0503d795c2f8c98d87ae671c13eab4c72d027feb01818ba28efcdac81079",
+      "doc": "docs/static/apps/core/src/rooms.service.ts.md",
+      "status": "documented",
+      "module": "apps/core/src"
+    },
+    {
+      "source": "apps/core/src/runtime-origin.ts",
+      "sha256": "e3672f3fa0f583065aadf477261e340dcfe3c2ed643282e13b71d75fc0b9d20d",
+      "doc": "docs/static/apps/core/src/runtime-origin.ts.md",
+      "status": "documented",
+      "module": "apps/core/src"
+    },
+    {
+      "source": "apps/core/src/sdk.controller.ts",
+      "sha256": "01ef10e8411e123ecfe46837f3350261fbb602950e2a6863bb99836be583ffb8",
+      "doc": "docs/static/apps/core/src/sdk.controller.ts.md",
+      "status": "documented",
+      "module": "apps/core/src"
+    },
+    {
+      "source": "apps/core/src/storage.service.ts",
+      "sha256": "6a2ac8370d34a388ee8c338d049f3af68acba21b4024260e0effe33041d739e1",
+      "doc": "docs/static/apps/core/src/storage.service.ts.md",
+      "status": "documented",
+      "module": "apps/core/src"
+    },
+    {
+      "source": "apps/core/src/zip.ts",
+      "sha256": "aaed1b2bc8f26c2b437fe8f5629877592de46d1421b86710dded7827bf6419f7",
+      "doc": "docs/static/apps/core/src/zip.ts.md",
+      "status": "documented",
+      "module": "apps/core/src"
+    },
+    {
+      "source": "apps/core/test/m1.test.ts",
+      "sha256": "52434aaf166bee08f6392a4eddbb00f8fa80d91dfee7e20918e6b6f6b1012cd8",
+      "doc": "docs/static/README.md",
+      "status": "grouped",
+      "module": null
+    },
+    {
+      "source": "apps/core/test/m2.test.ts",
+      "sha256": "09b0fbc4130030ff4a1355557fafc42c22771828cc5623466e8041c4b9c24b3d",
+      "doc": "docs/static/README.md",
+      "status": "grouped",
+      "module": null
+    },
+    {
+      "source": "apps/core/test/m3.test.ts",
+      "sha256": "79d2fdca77079fa6f95061459c9ff14d3c0392939d032e55f18921d9947e3d98",
+      "doc": "docs/static/README.md",
+      "status": "grouped",
+      "module": null
+    },
+    {
+      "source": "apps/core/test/m4.test.ts",
+      "sha256": "8a5c6ce58d2d2ab83679bcc9093fddd58c154dac185db3fd6f5293d384905edd",
+      "doc": "docs/static/README.md",
+      "status": "grouped",
+      "module": null
+    },
+    {
+      "source": "apps/core/test/m5.test.ts",
+      "sha256": "638edebce2af5d595316db3e1fd9be0fe69473381fda2302d041be3c998f6fca",
+      "doc": "docs/static/README.md",
+      "status": "grouped",
+      "module": null
+    },
+    {
+      "source": "apps/deploy-controller/src/controller.ts",
+      "sha256": "680817976f6e38dfb0a48a59f90a860912d0a6380c2e6584a0beafad268ef90f",
+      "doc": "docs/static/apps/deploy-controller/src/controller.ts.md",
+      "status": "documented",
+      "module": "apps/deploy-controller/src"
+    },
+    {
+      "source": "apps/deploy-controller/src/main.ts",
+      "sha256": "3d8e36d905d73a1cadd09d72f1bdc2b3eb6540aa9af345ac3146fec060a427d5",
+      "doc": "docs/static/apps/deploy-controller/src/main.ts.md",
+      "status": "documented",
+      "module": "apps/deploy-controller/src"
+    },
+    {
+      "source": "apps/deploy-controller/src/server.ts",
+      "sha256": "26b47987ab5631b2ec30dbfe99f0c4dbe5bbc63036e18d2ea2f0f376f482d849",
+      "doc": "docs/static/apps/deploy-controller/src/server.ts.md",
+      "status": "documented",
+      "module": "apps/deploy-controller/src"
+    },
+    {
+      "source": "apps/deploy-controller/src/spec.ts",
+      "sha256": "35a5faa6f72ffcb74637fb6d7a23dcafb03d6c93332f0c60b5be41b655fb1412",
+      "doc": "docs/static/apps/deploy-controller/src/spec.ts.md",
+      "status": "documented",
+      "module": "apps/deploy-controller/src"
+    },
+    {
+      "source": "apps/deploy-controller/test/spec.test.ts",
+      "sha256": "f4b6cfc9deda7505ce32518667702855dc5bdb695305331ce848cfc7886e04cc",
+      "doc": "docs/static/README.md",
+      "status": "grouped",
+      "module": null
+    },
+    {
+      "source": "apps/web/src/activity.tsx",
+      "sha256": "94aeba4207344ad96d93e034aadfc27e566c72d694ce60fed0d1a402db8ebefc",
+      "doc": "docs/static/apps/web/src/activity.tsx.md",
+      "status": "documented",
+      "module": "apps/web/src"
+    },
+    {
+      "source": "apps/web/src/main.tsx",
+      "sha256": "9809335a2a8aefa892d40e11add148b1fd0e24106fc9f810c37d4b1682bcfaff",
+      "doc": "docs/static/apps/web/src/main.tsx.md",
+      "status": "documented",
+      "module": "apps/web/src"
+    },
+    {
+      "source": "apps/web/src/player.tsx",
+      "sha256": "e4814ede4ed9a5c3bd1e0c2b184adb9277704b523b85a4c2935168f62099c18d",
+      "doc": "docs/static/apps/web/src/player.tsx.md",
+      "status": "documented",
+      "module": "apps/web/src"
+    },
+    {
+      "source": "apps/web/src/storage.tsx",
+      "sha256": "b12b2c6a498f51a8fe41600676aad2c18a8dfbfef8d99e717078b8f5e2b68ba5",
+      "doc": "docs/static/apps/web/src/storage.tsx.md",
+      "status": "documented",
+      "module": "apps/web/src"
+    },
+    {
+      "source": "apps/web/src/style.css",
+      "sha256": "dc4759c02e9c32af2607aaa56b53266c22a4a159a27c790e6b34d5be9630352c",
+      "doc": "docs/static/apps/web/src/style.css.md",
+      "status": "documented",
+      "module": "apps/web/src"
+    },
+    {
+      "source": "compose.yaml",
+      "sha256": "d134a11255e068061cc79b8fe015f752106b9708a6929e47e774fd765106b7a0",
+      "doc": "docs/static/README.md",
+      "status": "grouped",
+      "module": null
+    },
+    {
+      "source": "docs/GAME_PACKAGE_SPEC.md",
+      "sha256": "8aa8762c37ae8bd1af54ce171dbb8b38a3d48447fc8c4a39042fb8f7d9da8d9c",
+      "doc": "docs/static/README.md",
+      "status": "grouped",
+      "module": null
+    },
+    {
+      "source": "docs/GAME_SDK_SPEC.md",
+      "sha256": "3c4f1fe68977e65ca857096b3390b8e9b10a81fef93546a5a5c57b1d6a63e9f9",
+      "doc": "docs/static/README.md",
+      "status": "grouped",
+      "module": null
+    },
+    {
+      "source": "docs/M2_STATUS.md",
+      "sha256": "e27f4f16014d208800d22b4071e258e2ec0406e11716606b81621d9995234743",
+      "doc": "docs/static/README.md",
+      "status": "grouped",
+      "module": null
+    },
+    {
+      "source": "docs/M3_STATUS.md",
+      "sha256": "2a61b903f7afaf0c18512b36a3dc29273baa893dc532ced76eaa1c61e81fab57",
+      "doc": "docs/static/README.md",
+      "status": "grouped",
+      "module": null
+    },
+    {
+      "source": "docs/M4_STATUS.md",
+      "sha256": "a03d970c2918dbe941a1a4c4d90a09832f3c76226a5c01d280504a212f8b52a4",
+      "doc": "docs/static/README.md",
+      "status": "grouped",
+      "module": null
+    },
+    {
+      "source": "docs/M5_STATUS.md",
+      "sha256": "b3f49a8ec02d3bc6c87ac243648cb3f59e2a40791ca14ca0511cf665927791d3",
+      "doc": "docs/static/README.md",
+      "status": "grouped",
+      "module": null
+    },
+    {
+      "source": "docs/ROADMAP.md",
+      "sha256": "fcf8c76c9915e8b8d90a7947034086105fb96aadda83979f94710b6aff4921b6",
+      "doc": "docs/static/README.md",
+      "status": "grouped",
+      "module": null
+    },
+    {
+      "source": "examples/cocos-signal/creator/assets/scripts/Start.ts",
+      "sha256": "cb03b2d5d52e7297e37d4888ef6886363759ef576e8343587d41a6a625a4fc5a",
+      "doc": "docs/static/examples/cocos-signal/creator/assets/scripts/Start.ts.md",
+      "status": "documented",
+      "module": "examples"
+    },
+    {
+      "source": "examples/signal-duel/client/game.js",
+      "sha256": "8a37fe1761487de3dcda9aae2184c34f43b16cc7614a7345b1c2e0aaaf070692",
+      "doc": "docs/static/examples/signal-duel/client/game.js.md",
+      "status": "documented",
+      "module": "examples"
+    },
+    {
+      "source": "examples/signal-duel/client/index.html",
+      "sha256": "325b57343197aed2b13dca27325d48cb8daf99bbada04d1d9ac814324c4a5cf5",
+      "doc": "docs/static/examples/signal-duel/client/index.html.md",
+      "status": "documented",
+      "module": "examples"
+    },
+    {
+      "source": "examples/signal-duel/client/style.css",
+      "sha256": "75c5dc3b1ed4e3e81094a547ecadc4f4ff46c47cc21fab2ee8189b0a521b70da",
+      "doc": "docs/static/examples/README.md",
+      "status": "grouped",
+      "module": "examples"
+    },
+    {
+      "source": "examples/signal-puzzle/client/game.js",
+      "sha256": "5042797a1030d5c33ad9b853e0bce3d09f73d8607f6db981138d21563ddaee45",
+      "doc": "docs/static/examples/signal-puzzle/client/game.js.md",
+      "status": "documented",
+      "module": "examples"
+    },
+    {
+      "source": "examples/signal-puzzle/client/index.html",
+      "sha256": "8783921004ee5a12e6f759c54a18f40ae70c54192320df16b304e43012522d73",
+      "doc": "docs/static/examples/signal-puzzle/client/index.html.md",
+      "status": "documented",
+      "module": "examples"
+    },
+    {
+      "source": "examples/signal-puzzle/client/style.css",
+      "sha256": "c0d58ee6d42358be8d44539d23bb3491b252a39ee50531c046e7ae18376e4fc0",
+      "doc": "docs/static/examples/signal-puzzle/client/style.css.md",
+      "status": "documented",
+      "module": "examples"
+    },
+    {
+      "source": "examples/signal-station/client/game.js",
+      "sha256": "cf8ef1dc7398508828718a152788bcadecd9ed10ad52dc477ba71f4b412640a1",
+      "doc": "docs/static/examples/signal-station/client/game.js.md",
+      "status": "documented",
+      "module": "examples"
+    },
+    {
+      "source": "examples/signal-station/client/index.html",
+      "sha256": "774ced82f08a9ad3386f6178c534260f7f9d1582c99e60120da957fda20580b6",
+      "doc": "docs/static/examples/signal-station/client/index.html.md",
+      "status": "documented",
+      "module": "examples"
+    },
+    {
+      "source": "examples/signal-station/client/style.css",
+      "sha256": "2e32ae56a0bb043958d238e25b1014a6a52b44cc59a674fdb704634ab084552d",
+      "doc": "docs/static/examples/README.md",
+      "status": "grouped",
+      "module": "examples"
+    },
+    {
+      "source": "examples/signal-station/server/Dockerfile",
+      "sha256": "3a76a4667e00a0401ed965802d9817f03ccdfb1cd0fdc91b44e70c1c93c2e004",
+      "doc": "docs/static/examples/README.md",
+      "status": "grouped",
+      "module": "examples"
+    },
+    {
+      "source": "examples/signal-station/server/server.mjs",
+      "sha256": "197ca05dae6e238fac8fc0bd779f3e1871403122f65c3ad27c5b22a1b6a9a46f",
+      "doc": "docs/static/examples/signal-station/server/server.mjs.md",
+      "status": "documented",
+      "module": "examples"
+    },
+    {
+      "source": "infra/Caddyfile",
+      "sha256": "501447af94f53661be82bf8a7aaacff60fcf5aca7a6baeba90c0e42fafea1572",
+      "doc": "docs/static/README.md",
+      "status": "grouped",
+      "module": null
+    },
+    {
+      "source": "packages/cocos-adapter/src/index.ts",
+      "sha256": "c159a8f008625ea7c02fa9c458742f35091b08b1d778c77a3b7b9b7e3ecb552c",
+      "doc": "docs/static/packages/cocos-adapter/src/index.ts.md",
+      "status": "documented",
+      "module": "packages/cocos-adapter/src"
+    },
+    {
+      "source": "packages/cocos-adapter/test/adapter.test.mjs",
+      "sha256": "5a86bad39e2ce410959ecca7a763dd4503578987a0a3684bdda774959e3f91fd",
+      "doc": "docs/static/README.md",
+      "status": "grouped",
+      "module": null
+    },
+    {
+      "source": "packages/contracts/src/index.mjs",
+      "sha256": "afb8f9a983836a44bc94a58aa41927f59f06d41ebcad6504c0528aab98e487ff",
+      "doc": "docs/static/packages/contracts/src/index.mjs.md",
+      "status": "documented",
+      "module": "packages/contracts/src"
+    },
+    {
+      "source": "packages/contracts/src/validate.mjs",
+      "sha256": "be3e911dee0e3d382404feef6e2d7b676605f7385ba407f19cfd4a51476bf506",
+      "doc": "docs/static/packages/contracts/src/validate.mjs.md",
+      "status": "documented",
+      "module": "packages/contracts/src"
+    },
+    {
+      "source": "packages/contracts/test/paths.test.mjs",
+      "sha256": "2c6ce5f4e3e84411e665da6d664253b0ccc70251c45f48ad490396bb2839d09b",
+      "doc": "docs/static/README.md",
+      "status": "grouped",
+      "module": null
+    },
+    {
+      "source": "packages/contracts/test/schema.integration.mjs",
+      "sha256": "afe7a025be0562a786bd83558dc88efba92a46536557d326d84bef9dbfa6d020",
+      "doc": "docs/static/README.md",
+      "status": "grouped",
+      "module": null
+    },
+    {
+      "source": "packages/sdk/src/index.ts",
+      "sha256": "9e1afaf1cd37125054fe951f124dd2181bbd548be1103766a0b4c5ce8c473034",
+      "doc": "docs/static/packages/sdk/src/index.ts.md",
+      "status": "documented",
+      "module": "packages/sdk/src"
+    },
+    {
+      "source": "packages/sdk/test/realtime.test.mjs",
+      "sha256": "04da7ba90ed155bf356ceb3f054f07cda0018eeebaf76dd6869858ee46e6c3d0",
+      "doc": "docs/static/README.md",
+      "status": "grouped",
+      "module": null
+    },
+    {
+      "source": "packages/sdk/test/sdk.test.mjs",
+      "sha256": "d3780893a52e3bed96f50da33219fc435177a575697011912a6999521f700be6",
+      "doc": "docs/static/README.md",
+      "status": "grouped",
+      "module": null
+    },
+    {
+      "source": "scripts/build-cocos-example.ps1",
+      "sha256": "73087272c97d769c969b0fe8c773b3f6ec07cf2f79bf4c0ad3ff507e74ab5e18",
+      "doc": "docs/static/scripts/build-cocos-example.ps1.md",
+      "status": "documented",
+      "module": "scripts"
+    },
+    {
+      "source": "scripts/build-example.ps1",
+      "sha256": "edae39391ea9ec6e2ef608782e468ba8d94031b80f1b57d953a98b1fbd397065",
+      "doc": "docs/static/scripts/build-example.ps1.md",
+      "status": "documented",
+      "module": "scripts"
+    },
+    {
+      "source": "scripts/m1-smoke.mjs",
+      "sha256": "a7ebdcef71d5aad36a43b99a130505e84eeb1baa6d4ae82d8fd699be9b997aff",
+      "doc": "docs/static/scripts/m1-smoke.mjs.md",
+      "status": "documented",
+      "module": "scripts"
+    },
+    {
+      "source": "scripts/m2-smoke.mjs",
+      "sha256": "61eac9b315a789637db8f19ff35f8ed7919ea80aa127a5f40a0943dea61f6ea2",
+      "doc": "docs/static/scripts/m2-smoke.mjs.md",
+      "status": "documented",
+      "module": "scripts"
+    },
+    {
+      "source": "scripts/m3-smoke.mjs",
+      "sha256": "1f136ba8dd5a52827cfb95ece5a2989bba343df4568d9a668ab665c7ad30eb58",
+      "doc": "docs/static/scripts/m3-smoke.mjs.md",
+      "status": "documented",
+      "module": "scripts"
+    },
+    {
+      "source": "scripts/m4-smoke.mjs",
+      "sha256": "4c1d23f5a814afc6273f3ca2efc31f8fde8a00e30c55e237dfbcdf993e4fdd4b",
+      "doc": "docs/static/scripts/m4-smoke.mjs.md",
+      "status": "documented",
+      "module": "scripts"
+    },
+    {
+      "source": "scripts/m5-smoke.mjs",
+      "sha256": "8ce0901cb9d0ed0d678e211ebd9eb222e9613b2da1db7661b98833fc668f54ca",
+      "doc": "docs/static/scripts/m5-smoke.mjs.md",
+      "status": "documented",
+      "module": "scripts"
+    },
+    {
+      "source": "todo.md",
+      "sha256": "4ed0cdb067042583e1c21593f125702cd0919dc90b021079dce1df760bf8661b",
+      "doc": "docs/static/README.md",
+      "status": "grouped",
+      "module": null
+    },
+    {
+      "source": "tools/gen_static_docs.mjs",
+      "sha256": "00002e72f58fd317bb65561249c653150aa5e7891e85db4d8320ce204bfb5b59",
+      "doc": "docs/static/tools/gen_static_docs.mjs.md",
+      "status": "documented",
+      "module": "tools"
+    },
+    {
+      "source": "tools/static_docs.config.mjs",
+      "sha256": "df38b2d60a649f05d7dc90efd899f7a44a04cbd546d79e97901a2898c633fb78",
+      "doc": "docs/static/tools/static_docs.config.mjs.md",
+      "status": "documented",
+      "module": "tools"
+    }
+  ]
+}
